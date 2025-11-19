@@ -1,5 +1,21 @@
 cmake_minimum_required(VERSION 3.20)
 
+find_package(Git QUIET)
+
+if(GIT_FOUND AND EXISTS "${CMAKE_SOURCE_DIR}/.git")
+    message(STATUS "Updating git submodules...")
+    execute_process(
+        COMMAND ${GIT_EXECUTABLE} submodule update --init --recursive
+        WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
+        RESULT_VARIABLE result
+    )
+    if(result)
+        message(FATAL_ERROR "git submodule update failed: ${result}")
+    endif()
+endif()
+
+add_subdirectory(schaf2)
+
 # Set default CMAKE_BUILD_TYPE to RelWithDebInfo if not specified
 if(NOT CMAKE_BUILD_TYPE)
   set(CMAKE_BUILD_TYPE "RelWithDebInfo" CACHE STRING "Choose the type of build." FORCE)
@@ -40,6 +56,7 @@ find_package(LAPACK REQUIRED)
 # Create an interface library that carries the LAPACK dependency
 add_library(nanoblas INTERFACE)
 target_link_libraries(nanoblas INTERFACE ${LAPACK_LIBRARIES})
+target_link_libraries(nanoblas INTERFACE schaf2)
 target_include_directories(nanoblas INTERFACE ${LAPACK_INCLUDE_DIRS})
 
 

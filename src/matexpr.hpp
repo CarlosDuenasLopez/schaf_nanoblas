@@ -110,8 +110,8 @@ namespace nanoblas
     
     // auto operator() (size_t i, size_t j) const { return dot(a.row(i), b.col(j)); }
     auto operator() (size_t i, size_t j) const { 
-      using elemtypeA = std::invoke_result<TA,size_t,size_t>::type;
-      using elemtypeB = std::invoke_result<TB,size_t,size_t>::type;
+      using elemtypeA = typename std::invoke_result<TA,size_t,size_t>::type;
+      using elemtypeB = typename std::invoke_result<TB,size_t,size_t>::type;
       using TSCAL = decltype(std::declval<elemtypeA>()*std::declval<elemtypeB>());
       
       TSCAL sum = 0;
@@ -145,8 +145,8 @@ namespace nanoblas
     
     // auto operator() (size_t i) const { return dot(a.row(i), b); }
     auto operator() (size_t i) const { 
-      using elemtypeA = std::invoke_result<TA,size_t,size_t>::type;
-      using elemtypeB = std::invoke_result<TB,size_t>::type;
+      using elemtypeA = typename std::invoke_result<TA,size_t,size_t>::type;
+      using elemtypeB = typename std::invoke_result<TB,size_t>::type;
       using TSCAL = decltype(std::declval<elemtypeA>()*std::declval<elemtypeB>());
       
       TSCAL sum = 0;
